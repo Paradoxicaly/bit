@@ -177,7 +177,7 @@ func scaleBitmap(bitmap [][]int, scaleFactor int) [][]int {
 				blockHasPixelOn := 0
 				for rOrig := rNew * downscaleBy; rOrig < (rNew+1)*downscaleBy; rOrig++ {
 					for cOrig := cNew * downscaleBy; cOrig < (cNew+1)*downscaleBy; cOrig++ {
-						if rOrig < originalHeight && cOrig < originalWidth && bitmap[rOrig][cOrig] == 1 {
+						if rOrig < originalHeight && cOrig < originalWidth && cOrig < len(bitmap[rOrig]) && bitmap[rOrig][cOrig] == 1 {
 							blockHasPixelOn = 1
 							break
 						}
